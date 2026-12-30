@@ -13,9 +13,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          for arquivo in Vale-do-Luto.apk versao.json; do
-            gh api "repos/$GITHUB_REPOSITORY/contents/$arquivo?ref=$GITHUB_SHA" -H 'Accept: application/vnd.github.raw+json' > "$arquivo"
-          done
+          git init -q
+          git fetch --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout FETCH_HEAD -- Vale-do-Luto.apk versao.json
           echo '6f8bdfeffe1483fcae83fa3ad020c7b628f60d40143d0d988cc6821240d248cb  Vale-do-Luto.apk' | sha256sum -c -
           echo '533a1a0c354d7d624648158156d29290ef88639c4b1597eab63ecb535837c3a7  versao.json' | sha256sum -c -
           test "$(gh api "repos/$GITHUB_REPOSITORY/releases/504096316" --jq '.draft')" = true
