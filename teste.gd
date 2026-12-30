@@ -1,0 +1,15 @@
+extends SceneTree
+func _initialize():
+ var b=load("res://turnos.gd").new()
+ assert(b.vez()==0)
+ assert(b.agir(2,3).dano==0)
+ assert(b.vez()==1)
+ assert(b.agir(1,4).dano>0 and b.mp[1]==10)
+ assert(b.agir(1,4).gelo)
+ assert(b.hp[4]==0)
+ assert(b.vez()==3)
+ assert(b.agir(0,0).dano<10)
+ assert(b.vez()==0)
+ assert(b.agir(3,0).dano<0 and b.pocoes==1)
+ print("OK turnos")
+ quit()

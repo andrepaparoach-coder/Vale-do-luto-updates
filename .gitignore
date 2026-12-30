@@ -1,0 +1,8 @@
+.godot/
+*.tmp
+*.log
+*.avi
+*.mp4
+*.zip
+*.bundle
+.DS_Store
