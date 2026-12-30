@@ -1,0 +1,22 @@
+name: Entregar APK assinado
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  entrega:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Conferir e anexar os dois arquivos ao rascunho v2
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          for arquivo in Vale-do-Luto.apk versao.json; do
+            gh api "repos/$GITHUB_REPOSITORY/contents/$arquivo?ref=$GITHUB_SHA" -H 'Accept: application/vnd.github.raw+json' > "$arquivo"
+          done
+          echo '6f8bdfeffe1483fcae83fa3ad020c7b628f60d40143d0d988cc6821240d248cb  Vale-do-Luto.apk' | sha256sum -c -
+          echo '533a1a0c354d7d624648158156d29290ef88639c4b1597eab63ecb535837c3a7  versao.json' | sha256sum -c -
+          test "$(gh api "repos/$GITHUB_REPOSITORY/releases/504096316" --jq '.draft')" = true
+          gh release upload v2 Vale-do-Luto.apk versao.json --repo "$GITHUB_REPOSITORY"
